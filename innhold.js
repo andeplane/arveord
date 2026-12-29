@@ -4,14 +4,14 @@ const edition=[];
 const add=(title,html,style='')=>edition.push({title,html,style});
 const kicker=txt=>'<div class="k">'+txt+'</div>';
 const heading=(k,t)=>kicker(k)+'<h2>'+t+'</h2>';
-const pic=(name,alt)=>'<img src="assets/'+name+(name==='merke'?'.svg':'.png')+'" alt="'+alt+'">';
+const pic=(name,alt)=>'<img src="assets/'+name+(name==='merke'?'.svg':'.jpg')+'" alt="'+alt+'">';
 const ref=s=>'<small>'+s+'</small>';
 const text=(k,title,body,source='')=>add(title,heading(k,title)+body.split('|').map((p,i)=>'<p class="'+(i?'':'drop')+'">'+p+'</p>').join('')+(source?'<aside>'+ref(source)+'</aside>':''));
 const pause=(k,title,q,cite)=>add(title,kicker(k)+'<h2>'+title+'</h2><blockquote>'+q+'</blockquote>'+ref(cite),'interlude');
 const photo=(k,title,file,alt,body)=>add(title,pic(file,alt)+ref(alt)+heading(k,title)+'<p>'+body+'</p>','photo');
 const chapter=(num,title,period,sentence)=>add(title,kicker('Kapittel '+num)+'<div class="year">'+period+'</div><h2>'+title+'</h2><p>'+sentence+'</p>','chapter');
 const list=(k,title,items,end='')=>add(title,heading(k,title)+'<dl>'+items.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'+ref(end),'record');
-const press=(k,t,date,head,news,after)=>add(t,heading(k,t)+'<article class="paper">'+'<div class="mast">Lauvhamn Tidende</div><div class="stamp">'+date+'</div><h3>'+head+'</h3><p>'+news+'</p></article><p class="last">'+after+'</p>','press');
+const press=(aar,t,after)=>add(t,heading(aviser[aar].dato.split(' ').slice(1).join(' '),t)+avisutklipp(aar)+'<p class="last">'+after+'</p>','press');
 const toc=[[4,'På sporet av familien'],[8,'Marta og kjøkkenbordet'],[13,'Helga og de seks plassene'],[19,'Liv får en egen saks'],[25,'Åtte år i Bergen'],[33,'Rommet ved kaia'],[41,'Det som ble igjen'],[45,'Kilder og etterord']];
 
 // 1–7
@@ -41,7 +41,7 @@ photo('Albumet · Kjøkkenet','De to koppene','kjokken','Helga og Marta ved bord
 
 // 13–18
 chapter('II','Helga og de seks plassene','1926','En liten notis sto på tredje side den første lørdagen i februar.');
-press('6. februar 1926','En plass ved bordet','Lørdag 6. februar 1926　 ·　 Side 3','Sykursus i hjemmet','Frøken Helga Vikedal holder fra tirsdag et seks ukers kursus i lapping og omsøm hos sin mor, fru Marta Vikedal. Deltagerne bedes medbringe eget sytøi. Der er plass for seks.','Notisen forteller oss to ting. Den sier hvem Helga var datter av, og den sier at det var Helga, den yngste, som skulle undervise. Den gangen var hun i begynnelsen av tjueårene.');
+press(1926,'En plass ved bordet','Notisen forteller oss to ting. Den sier hvem Helga var datter av, og den sier at det var Helga, den yngste, som skulle undervise. Den gangen var hun i begynnelsen av tjueårene.');
 text('To kilder','Åtte navn','Seks elever, en lærer og en vertinne. Legger vi dem sammen, er det åtte rundt kjøkkenbordet. Akkurat så mange som på lappen.|Og de to siste navnene er Marta og Helga.|Det er fristende å se for seg at det var denne tirsdagen de manglet to kopper. Men lappen har ingen dato, og avisa oppgir ingen navn på elevene. Vi har heller ingen deltakerliste som kan knytte de seks andre navnene til kurset.|Vi lar lappen og notisen ligge ved siden av hverandre.','B · Lappen og notisen. Sammenhengen er mulig, men uavklart.');
 pause('Fra familien','Den som lærte bort','«Mamma kunne sitte en hel kveld og rekke opp en søm. Hun sa alltid at det tok kortest tid å gjøre det ordentlig med en gang.»','E · Liv om Helga, 2000.');
 list('Helgas lille arbeidsbok','Hva de kunne øve på',[
@@ -80,7 +80,7 @@ text('Bergen · 1962','Hvem skrev først?','Hjemreisen begynner med et spørsmå
 // 33–40
 chapter('V','Rommet ved kaia','1962','Det var en gang et postrom. Nå ventet en symaskin ved vinduet.');
 photo('Fotoalbumet · September','Utsikten fra bordet','systue','Liv ved arbeidsbordet i Lauvhamn','Til venstre for vinduet står maskinen. Til høyre ligger stoffet i ruller. På bordet foran Liv er et mønster brettet ut. Lenger ute på fjorden er vannet helt lyst.');
-press('7. september 1962','Tilbake i Lauvhamn','Fredag 7. september 1962　 ·　 Side 2','Ny systue i det gamle postrommet','Etter åtte år i Bergen har Liv Vikedal igjen slått seg ned på hjemstedet. Mandag tar hun imot de første kundene i postens gamle lokale ved kaia. Frøken Vikedal vil også holde kveldskurs i omsøm så snart hun får bord og stoler i hus.','Denne fredagen har avisa satt av en liten spalte til Liv. Åpningen ligger fremdeles tre dager fram i tid.');
+press(1962,'Tilbake i Lauvhamn','Denne fredagen har avisa satt av en liten spalte til Liv. Åpningen ligger fremdeles tre dager fram i tid.');
 text('Mandag 10. september','Den første kunden','Først i ordreboka står det ganske enkelt «bukse». På linjen under er det tegnet en lang strek. Så kommer «ny lomme, høyre side».|Vi finner ingen brudekjole eller ny vinterkåpe denne mandagen. Vi finner en bukse med en ødelagt lomme og, lenger ned på siden, et forklestykke som skal få nye bånd.|Det er en liten begynnelse, men datoen er viktig. Vi vet nå at Liv faktisk tok imot arbeid den mandagen hun hadde lovet avisa.','J · Systuas ordrebok. Første daterte side, 10. september 1962.');
 list('Systuas ordrebok','Tre måter å betale på',[
  ['Med en gang','Noen linjer er strøket tvers over. Ved siden av står et tall og ordet «betalt».'],

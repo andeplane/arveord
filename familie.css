@@ -22,7 +22,7 @@ select,input{min-height:44px;border:1px solid #bdaea1;color:var(--ink);border-ra
 #branch:before{content:'';position:absolute;left:50%;top:1px;bottom:1px;border-left:1.5px solid var(--brass)}
 #branch button{position:relative;display:flex;align-items:center;gap:16px;background:#fffcf6;border:1px solid #d4beac;border-radius:10px;padding:12px 16px;text-align:left;box-shadow:0 5px 12px #37221209;font-size:13px}
 #branch button:hover{border-color:var(--brass)}
-.face{flex:none;width:58px;height:58px;border-radius:50%;background:url(assets/kaia.png) 50% 14%/490% auto;box-shadow:0 0 0 1px #fff7}
+.face{flex:none;width:58px;height:58px;border-radius:50%;background:url(assets/kaia.jpg) 50% 14%/490% auto;box-shadow:0 0 0 1px #fff7}
 .face.marta{background-position:78% 19%}.face.helga{background-position:28% 11%}
 #branch b{display:block;font:400 24px/1.15 Arv;letter-spacing:-.025em;color:var(--ink)}
 #branch small{font-size:13px;color:var(--brass);font-weight:600}
@@ -49,7 +49,7 @@ h3{font-size:30px;margin:8px 0}
 #places article:before{content:'';position:absolute;left:0;top:3px;width:11px;height:11px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px #e6d9cc}
 #places article:not(:last-child):after{content:'';position:absolute;left:5px;top:18px;bottom:0;border-left:1px solid #ba9881}
 #places a{margin:10px}
-.route{background:linear-gradient(transparent 5%,#20141bf5 90%),url(assets/kaia.png) center 13%/cover;color:white;display:flex;flex-direction:column;justify-content:end;border-radius:10px;padding:34px;min-height:300px}
+.route{background:linear-gradient(transparent 5%,#20141bf5 90%),url(assets/kaia.jpg) center 13%/cover;color:white;display:flex;flex-direction:column;justify-content:end;border-radius:10px;padding:34px;min-height:300px}
 .route h2{color:white}.route em,.route .k{color:#fac59f}
 .tag{font-size:14px;border-radius:22px;border:1px solid #c8b09b;margin:12px 5px 0 0;padding:9px 14px;color:var(--ink)}
 .tag:hover{background:#eedfcd}
@@ -107,3 +107,5 @@ dialog h3{font-size:24px;margin:24px 0 8px}
 }
 body:has(dialog[open]){overflow:hidden}
 dialog{overscroll-behavior:contain}
+
+.aviskilde img{display:block;width:min(100%,420px);margin:16px 0 8px;mix-blend-mode:multiply}

@@ -41,14 +41,12 @@ dt{font:24px Arv;letter-spacing:-.023em;color:var(--brass)}dd{font:19px/1.4 Arv;
 .route b{display:block;font-weight:400}.route div{margin:16px auto;width:230px;font:italic 19px/1.7 Arv;padding:19px;border-block:1px solid var(--brass);color:var(--brass)}
 .letter{background:#f1e7d1;padding:27px 31px;box-shadow:1px 4px 8px #54341213;margin:25px 0}
 .letter p{font:italic 21px/1.42 Arv}
-.press .paper{padding:32px;margin-block:45px 30px}
-.press .paper h3{font-size:28px;margin:24px auto 12px}
-.press .paper p{font-size:20px;line-height:1.36;text-align:left}
+.press .utklipp{margin:32px auto 24px}
 @media screen and (max-width:640px){
  nav{gap:6px}nav .more{font-size:14px;margin-left:4px;padding:0 10px}#counter{display:none}
  .dedication img,.end img{margin-top:35px}.chapter h2,.end h2{font-size:43px;margin-top:40px}
  .year{margin-top:72px;font-size:59px}.interlude{padding-top:79px}.interlude blockquote{font-size:28px}
- .press .paper{margin:28px 0;padding:20px}.press .paper p{font-size:18px}.letter{padding:18px}
+ .press .utklipp{margin:24px auto}.letter{padding:18px}
  .contents li a{font-size:20px}.chapter p,.dedication p{font-size:23px}
 }
 @media print{dialog{display:none!important}.dedication.dense p{font-size:20px}.chapter p,.end p{max-width:440px;margin-inline:auto}}

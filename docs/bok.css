@@ -1,0 +1,58 @@
+body{background:#e6dcd0;--paper:#fcf8ef}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--paper);padding:13px 5vw;font-size:14px}
+.brand{font-size:27px}
+main{display:flex;justify-content:center;align-items:stretch;margin:30px auto 100px;width:96%}
+section{position:relative;display:none;width:595px;min-height:806px;background:var(--paper);padding:56px 52px 72px;box-shadow:0 6px 27px #452e201c;scroll-margin:105px}
+.seen{display:block}
+.seen+.seen{border-left:1px solid #d9c8b7}
+footer{font:600 10px Sans;letter-spacing:.12em;display:flex;justify-content:space-between;align-items:center;position:absolute;bottom:25px;left:9%;right:9%;text-transform:uppercase;border-top:1px solid #96755555;padding-top:13px;color:var(--brass)}
+footer b{font:17px Arv}
+.cover{color:#e8c78e;background:#452238;text-align:center;padding-top:72px}
+.cover *{color:inherit}
+.cover footer{border-color:#ffffff40}
+.cover img{width:84%;outline:1px solid;outline-offset:5px}
+h1{font:70px/.98 Arv;letter-spacing:-.04em;margin:30px auto 42px}
+.cover h3{font:28px Arv;letter-spacing:.02em;margin:36px auto 35px}
+h2{font-size:51px;letter-spacing:-.046em;line-height:1.01;margin:21px 0 25px}
+p{font:20px/1.43 Arv;margin-bottom:14px;letter-spacing:-.014em;text-wrap:pretty}
+p.drop:first-letter{font:70px/.82 Arv;color:var(--brass);float:left;margin:6px 6px 0 0}
+small{display:block;font:13px/1.45 Sans;color:#745542}
+aside{margin:45px 0 0;border-top:1px solid var(--brass);padding-top:16px}
+aside p,.refs p{font:15px/1.5 Sans;margin-top:7px;letter-spacing:0}
+.person{border-left:1px solid var(--hair);padding:5px 0 11px 32px;position:relative}
+.person:before{background:var(--brass);border-radius:50%;width:11px;height:11px;content:"";position:absolute;left:-6px;top:8px}
+.person h3{font:31px Arv;margin:6px 0}
+.person p{font-size:19px}
+.line h2{margin-bottom:47px}
+.line>small{margin:24px 0}
+.paper{background:#ede5d4;padding:18px 23px 20px;color:#332e2a;margin:22px 0 16px;box-shadow:2px 4px 8px #42260d13;transform:rotate(-.7deg)}
+.paper small{font:600 10px/1.35 Sans;letter-spacing:.08em;text-transform:uppercase}
+.mast{font:bold 29px Georgia,serif;letter-spacing:-.05em;text-align:center;border-block:3px double;margin-top:7px;line-height:1.15;padding:3px}
+.stamp{text-align:center;font:12px Georgia;border-bottom:1px solid;padding:4px}
+.paper h3{font:bold 23px/1.1 Georgia,serif;color:inherit;margin:11px 0 7px}
+.paper p{font:16.5px/1.32 Georgia,serif;margin:0}
+.paper .news{column-count:2;margin-top:12px;font-size:16px}
+.paper img{height:238px;object-fit:cover;object-position:50% 33%;width:100%;margin:4px 0}
+.last{font-size:18px}
+.photo{padding-top:0}
+.photo img{width:calc(100% + 104px);margin-left:-52px;display:block;height:296px;object-fit:cover;object-position:50% 40%}
+.photo small{margin:12px 0 34px}
+blockquote{margin:30px 0;padding:24px 12px;border-block:1px solid var(--hair);font:italic 28px/1.25 Arv;color:var(--brass)}
+blockquote small{margin-top:15px;letter-spacing:0}
+.refs{margin:34px 0 16px;border-top:1px solid var(--hair);padding:3px 0}
+.refs h3{font-size:27px}
+.refs b{color:var(--brass);margin-right:8px}
+nav{position:fixed;bottom:0;width:100%;z-index:3;justify-content:center;box-shadow:0 -2px 14px #1b102211;padding:9px 4vw calc(9px + env(safe-area-inset-bottom))}
+nav button{border:none;color:#fff;background:var(--ink);border-radius:50%;width:46px;height:46px;font-size:23px}
+button:disabled{opacity:.3}
+nav span{min-width:78px;text-align:center}
+nav a{margin-left:14px}
+@media screen and (max-width:640px){main{width:100%;margin:12px 0 90px}section{padding:32px 7vw 76px;width:100%;min-height:70vh}.cover{padding-top:42px}h1{font-size:58px}h2{font-size:42px}.photo img{width:100vw;margin-left:-7vw;height:auto}.paper{padding:14px;transform:none}.paper .news{column-count:1}.mast{font-size:24px}header span{display:none}nav{gap:8px}.cover h3{font-size:26px}p{font-size:19px}footer{letter-spacing:.05em}aside{margin-top:28px}footer b{font-size:14px}}
+@page{size:158mm 214mm;margin:0}
+@media print{
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,nav{display:none}
+main{display:block;margin:0;width:100%}
+section,.seen+.seen{display:block;width:158mm;height:214mm;min-height:0;break-after:page;box-shadow:none;border:0;padding-bottom:0}
+section:last-child{break-after:auto}
+}

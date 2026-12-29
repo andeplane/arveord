@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src 'self' blob:; font-src 'self'">
-<title>Prøv en bestilling · Arveord</title>
+<title>Bestill familieboka · Arveord</title>
 <link href="assets/merke.svg" rel="icon">
 <link rel="stylesheet" href="type.css">
 <link rel="stylesheet" href="bestill.css">
-<script defer src="bestill.js"></script>
+<script defer src="bestill.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -18,7 +18,7 @@
  <a class="home" href="index.html">← Til forsiden</a>
 </header>
 <main>
- <noscript>Slå på JavaScript for å prøve bestillingen.</noscript>
+ <noscript>Slå på JavaScript for å bestille familieboka.</noscript>
  <div id="order">
 
   <nav aria-label="Steg i bestillingen"><ol id="steps">
@@ -45,7 +45,7 @@
       <div class="upload">
        <label for="images">Har dere bilder? <small>Valgfritt</small></label>
        <p class="sub" id="local-note">Velg opptil 12 bilder. Du ser en forhåndsvisning før du går videre. JPG, PNG eller WebP, maks 10 MB hver.</p>
-       <label class="choose">Velg testbilder<input id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="local-note"></label>
+       <label class="choose">Velg bilder<input id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="local-note"></label>
        <p id="photo-status" role="status"></p>
        <div id="preview"></div>
       </div>
@@ -84,10 +84,10 @@
        <legend class="section-title">Kontaktperson og mottaker av pakken</legend>
        <p class="sub">Alle eksemplarene går til samme adresse i Norge. Kontakt og adresse lagres ikke.</p>
        <div class="twocol">
-        <div><label for="contact">Navn</label><input id="contact" required maxlength="64" value="Ingrid Eksempel"></div>
-        <div><label for="email">E-post</label><input type="email" id="email" required maxlength="110" value="ingrid@example.invalid"></div>
+        <div><label for="contact">Navn</label><input id="contact" required maxlength="64" value="Ingrid Vikedal"></div>
+        <div><label for="email">E-post</label><input type="email" id="email" required maxlength="110" value="ingrid.vikedal@example.com"></div>
        </div>
-       <label for="address">Gateadresse</label><input id="address" required maxlength="90" value="Eksempelveien 12">
+       <label for="address">Gateadresse</label><input id="address" required maxlength="90" value="Lauvhamnvegen 12">
        <div class="twocol postal">
         <div><label for="zip">Postnummer</label><input id="zip" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required value="0000"></div>
         <div><label for="city">Poststed</label><input id="city" required maxlength="64" value="Lauvhamn"></div>
@@ -116,7 +116,7 @@
     </form>
    </div>
    <aside id="summary">
-    <div class="book"><img src="assets/bok.png" width="1122" height="1402" alt="Boka Der båten la til"><div><p class="k">Én familiegren</p><h2>Familieboka</h2><span id="person-name"></span></div></div>
+    <div class="book"><img src="assets/omslag.jpg" width="1122" height="1402" alt="Boka Der båten la til"><div><p class="k">Én familiegren</p><h2>Familieboka</h2><span id="person-name"></span></div></div>
     <ul>
      <li>48 sider i stiv perm og PDF</li>
      <li>Opptil 12 timers arbeid, én samtale og én korrekturrunde</li>
@@ -137,7 +137,7 @@
    <h1 id="thanks-title" tabindex="-1">Nå begynner <em>letingen.</em></h1>
    <p>Bokprosjektet ditt er klart. Åpne det for å lese historien og se gavehilsenen på trykk.</p>
    <dl id="receipt-info"></dl>
-   <p id="storage-warning" hidden role="alert">Nettleseren lot oss ikke lagre valgene i fanen. Prosjektet kan derfor vise standardeksemplet.</p>
+   <p id="storage-warning" hidden role="alert">Nettleseren lot oss ikke lagre valgene i fanen. Åpne prosjektet og legg inn hilsenen på nytt.</p>
    <a id="project-link" href="prosjekt.html" class="btn">Åpne prosjektet <span aria-hidden="true">→</span></a>
    <button id="restart" type="button">Ny bestilling</button>
   </div>

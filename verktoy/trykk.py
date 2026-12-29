@@ -19,7 +19,7 @@ with sync_playwright() as pl:
   return p
  if not 'books' in sys.argv:
   p=page('verktoy/omslag.html',1122,1402)
-  p.screenshot(path=root/'docs/assets/bok.png')
+  p.screenshot(path=root/'docs/assets/omslag.jpg',type='jpeg',quality=95)
   p.close()
   p=page('annonser/motiver.html',1080,1350)
   for name in ('bursdag','kaia','familieboka'):

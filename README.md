@@ -12,7 +12,7 @@ GitHub Pages viser innholdet fra roten av `gh-pages`. Lag endringer i `docs/` p�
 python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
-Kampanjemotivene i [annonser](annonser/) er utkast. DM Sans og Source Serif 4 ligger under docs/assets med OFL-lisenser. Oppbevar virkelige kundeopplysninger, ordre, kildefiler, tilgangsnøkler og interne kalkyler utenfor dette offentlige repoet.
+Se [kampanjemotivene](annonser/). DM Sans og Source Serif 4 ligger under docs/assets med OFL-lisenser. Oppbevar virkelige kundeopplysninger, ordre, kildefiler, tilgangsnøkler og interne kalkyler utenfor dette offentlige repoet.
 
 ## Utgaver og publisering
 

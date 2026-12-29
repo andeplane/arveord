@@ -19,7 +19,7 @@ function dedication(){
   const data=JSON.parse(sessionStorage.getItem('arveord.demo')||'{}');
   if(data.recipient)$('to').textContent='Til '+String(data.recipient).trim().slice(0,48);
   if(data.sender)$('from').textContent='Fra '+String(data.sender).trim().slice(0,70);
-  if(data.greeting)$('words').textContent=String(data.greeting).replace(/\s+/g,' ').trim().slice(0,240);
+  if(typeof data.greeting==='string')$('words').textContent=String(data.greeting).replace(/\s+/g,' ').trim().slice(0,240);
   $('2').classList.toggle('dense',$('2').textContent.length>220||$('to').textContent.length>26);
  }catch{}
 }

@@ -85,7 +85,7 @@ def forside(page, base):
 
 
 def bestilling(page, gave):
-    expect(page.locator("#demo-info")).to_contain_text("Ingen bestilling sendes")
+    expect(page.locator("#family-title")).to_contain_text("Hvor begynner")
     bredde(page, "Familie")
     page.locator('#family label:has([value="helga"])').click()
     expect(page.locator("#story")).to_contain_text("Helga")
@@ -109,8 +109,8 @@ def bestilling(page, gave):
     page.locator("#confirm").click()
     expect(page.locator("#receipt-info dd").last).to_have_text("0 kr")
     expect(page.locator("#project-link")).to_have_attribute("href", "prosjekt.html")
-    assert "example.invalid" not in page.evaluate("JSON.stringify(sessionStorage)")
-    bredde(page, "Prøvekvittering")
+    assert "ingrid.vikedal@example.com" not in page.evaluate("JSON.stringify(sessionStorage)")
+    bredde(page, "Bestillingsoversikt")
 
 
 def familie(page, base):

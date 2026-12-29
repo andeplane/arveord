@@ -65,7 +65,7 @@ function locks(){
  $('resolved').checked=project.resolved;
  put('note-text',project.note);
  put('counter',greeting.value.length+' av 240 tegn');
- put('approval-info',locked?'Trykkingen er ferdig. Start på nytt for å redigere.':project.note&&!project.resolved?'Gå gjennom den lagrede merknaden før du godkjenner.':'Godkjenning gjelder bare denne prøveboka.');
+ put('approval-info',locked?'Trykkingen er ferdig. Start på nytt for å redigere.':project.note&&!project.resolved?'Gå gjennom den lagrede merknaden før du godkjenner.':'Sjekk hilsenen før du godkjenner boka for trykk.');
  $('approve').disabled=!locked&&!!project.note&&!project.resolved&&note.value.trim()===project.note;
  $('approve').textContent=locked?'Se levering →':project.stage===2?'Til trykk →':'Godkjenn korrekturen →';
 }

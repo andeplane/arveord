@@ -52,7 +52,7 @@ function update(){
  text('split',division);text('share',division);
  text('time-note',data.date&&data.date<localDay(56)?'Under åtte uker igjen. Du kan gi gavekortet først og boka senere.':'Beregn rundt åtte uker. Datoen er et ønske og reserveres ikke.');
 }
-const names={recipient:'Skriv hvem gaven er til.',sender:'Skriv hvem den er fra.',copies:'Velg fra 1 til 12 bøker.',givers:'Velg fra 1 til 12 givere.',date:'Velg en dato fra i morgen og framover.',contact:'Fyll inn et eksempelnavn.',email:'Skriv en gyldig eksempeladresse for e-post.',address:'Fyll inn en gateadresse.',zip:'Bruk fire sifre i postnummeret.',city:'Fyll inn et poststed.'};
+const names={recipient:'Skriv hvem gaven er til.',sender:'Skriv hvem den er fra.',copies:'Velg fra 1 til 12 bøker.',givers:'Velg fra 1 til 12 givere.',date:'Velg en dato fra i morgen og framover.',contact:'Fyll inn navnet på kontaktpersonen.',email:'Skriv en gyldig e-postadresse.',address:'Fyll inn en gateadresse.',zip:'Bruk fire sifre i postnummeret.',city:'Fyll inn et poststed.'};
 function validate(i){
  for(const field of stages[i].querySelectorAll('[required]')){
   if(!field.value.trim()||!field.validity.valid){

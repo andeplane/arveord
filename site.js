@@ -1,9 +1,9 @@
 const $=id=>document.getElementById(id);
 const rel=[['Deg','Datter','Datterdatter'],['Mor','Deg','Datter'],['Mormor','Mor','Deg']];
 const stories=[
- ['1879','Marta','I 1926 lånte Marta ut kjøkkenet sitt til bygdas sykurs. På en av regningslappene skrev hun ned hvor mange kaffekopper hun manglet.','Les den første notisen',4],
- ['1903','Helga','Helga holdt sykurs hjemme hos moren. Da datteren Liv dro til byen, rettet hun på kragen hennes en siste gang.','Les om avskjeden',5],
- ['1930','Liv','Liv reiste til Bergen i 1954 med en koffert og en rutete kjole. Åtte år senere åpnet hun systue hjemme ved kaia.','Les avisutklippet',7]];
+ ['1879','Marta','I 1926 lånte Marta ut kjøkkenet sitt til bygdas sykurs. På en av regningslappene skrev hun ned hvor mange kaffekopper hun manglet.','Les den første notisen',14],
+ ['1903','Helga','Helga holdt sykurs hjemme hos moren. Da datteren Liv dro til byen, rettet hun på kragen hennes en siste gang.','Les om avskjeden',24],
+ ['1930','Liv','Liv reiste til Bergen i 1954 med en koffert og en rutete kjole. Åtte år senere åpnet hun systue hjemme ved kaia.','Les avisutklippet',35]];
 const people=document.querySelectorAll('.branch button');
 function update(){
  people.forEach((button,i)=>button.querySelector('span').textContent=rel[+$('view').value][i]);
@@ -11,7 +11,7 @@ function update(){
 people.forEach((button,i)=>button.onclick=()=>{
  people.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
  const [year,name,bio,label,page]=stories[i];
- $('life').innerHTML='<p class="k">'+year+' · Lauvhamn</p><h3>'+name+' Vikedal</h3><p>'+bio+'</p><a class="link" href="bok.html#'+page+'">'+label+' →</a>';
+ $('life').innerHTML='<p class="k">'+year+' · Lauvhamn</p><h3>'+name+' Vikedal</h3><p>'+bio+'</p><a class="link" href="utgave.html#'+page+'">'+label+' →</a>';
 });
 $('view').onchange=update; update();
 const number=new Intl.NumberFormat('nb-NO',{maximumFractionDigits:2});

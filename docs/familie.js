@@ -2,22 +2,22 @@
 const $=id=>document.getElementById(id);
 const ids=['marta','helga','liv'];
 const profiles=[
- ['Marta',1879,'Marta lånte ut kjøkkenet sitt da datteren skulle holde sykurs. På en regning fra krambua står åtte navn og tre ord med blyant. «Låne to kopper.»','Det manglet to kopper',4],
- ['Helga',1903,'I 1926 inviterte Helga seks elever til et kurs i lapping og omsøm. Mange år senere står hun ved båten og retter på kragen til datteren Liv.','Den siste knappen',5],
- ['Liv',1930,'Liv dro til Bergen i 1954 med en koffert og en rutete kjole. Åtte år senere flyttet hun hjem og åpnet systue i det gamle postrommet ved kaia.','Et skilt ved kaia',7]
+ ['Marta',1879,'Marta lånte ut kjøkkenet sitt da datteren skulle holde sykurs. På en regning fra krambua står åtte navn og tre ord med blyant. «Låne to kopper.»','Baksiden av lappen',10],
+ ['Helga',1903,'I 1926 inviterte Helga seks elever til et kurs i lapping og omsøm. Mange år senere står hun ved båten og retter på kragen til datteren Liv.','Den siste knappen',24],
+ ['Liv',1930,'Liv dro til Bergen i 1954 med en koffert og en rutete kjole. Åtte år senere flyttet hun hjem og åpnet systue i det gamle postrommet ved kaia.','Tilbake i Lauvhamn',35]
 ];
 const kin=[['Deg','Datter','Datterdatter'],['Mor','Deg','Datter'],['Mormor','Mor','Deg']];
 const photos=[
- ['kaia','Tre generasjoner på kaia','Lauvhamn · Sommeren 1954','Fra venstre står Helga, Liv og Marta. Årstallet bygger på det familien forteller.',[1,2,0],5],
- ['systue','Det gamle postrommet','Lauvhamn · September 1962','Liv ved arbeidsbordet. I avisa nevnes også et mulig kveldskurs.',[2],7],
+ ['kaia','Tre generasjoner på kaia','Lauvhamn · Sommeren 1954','Fra venstre står Helga, Liv og Marta. Årstallet bygger på det familien forteller.',[1,2,0],24],
+ ['systue','Det gamle postrommet','Lauvhamn · September 1962','Liv ved arbeidsbordet. I avisa nevnes også et mulig kveldskurs.',[2],34],
  ['kjokken','Koppene på kjøkkenbordet','Lauvhamn · Udatert','Helga og Marta med to kopper med samme blomsterkant.',[1,0],12],
  ['syskrin','Martas syskrin','Familiealbumet','Saksen, trådsnellene og den lyse knappen ved konvolutten.',[0],7]
 ];
 const records=[
- ['Familiens slektsskisse','Familiearkivet','Skissen knytter de tre generasjonene sammen. Navnene i albumet forteller hvem som står på kaia.',[0,1,2],3],
- ['Sykursus i hjemmet','Lauvhamn Tidende · 6. februar 1926 · s. 3','Notisen oppgir seks ledige plasser. Vi vet ikke om alle som står på Martas lapp, var med på kurset.',[0,1],4],
- ['Brev fra Liv til Helga','Bergen · 17. juni 1954','Liv fortalte at hun var kommet vel fram. Brevet sier ingenting om hvilken dag båten gikk.',[2,1],6],
- ['Ny systue i det gamle postrommet','Lauvhamn Tidende · 7. september 1962 · s. 2','Notisen omtaler Livs hjemkomst og planer om kveldskurs. Det er uvisst om kurset ble holdt.',[2],7]
+ ['Familiens slektsskisse','Familiearkivet','Skissen knytter de tre generasjonene sammen. Navnene i albumet forteller hvem som står på kaia.',[0,1,2],5],
+ ['Sykursus i hjemmet','Lauvhamn Tidende · 6. februar 1926 · s. 3','Notisen oppgir seks ledige plasser. Vi vet ikke om alle som står på Martas lapp, var med på kurset.',[0,1],14],
+ ['Brev fra Liv til Helga','Bergen · 17. juni 1954','Liv fortalte at hun var kommet vel fram. Brevet sier ingenting om hvilken dag båten gikk.',[2,1],27],
+ ['Ny systue i det gamle postrommet','Lauvhamn Tidende · 7. september 1962 · s. 2','Notisen omtaler Livs hjemkomst og planer om kveldskurs. Det er uvisst om kurset ble holdt.',[2],35]
 ];
 function load(key){try{return JSON.parse(sessionStorage.getItem(key))||{}}catch{return {}}}
 const initial=load('arveord.demo').person;
@@ -33,20 +33,20 @@ const guests=choices.map((_,i)=>roles.includes(saved.guests?.[i])?saved.guests[i
 function save(){try{sessionStorage.setItem('arveord.family',JSON.stringify({viewer:viewer.value,focus,guests,seed}))}catch{}}
 const relation=i=>kin[ids.indexOf(viewer.value)][i];
 const links=people=>people.map(i=>'<button class="tag" data-person="'+ids[i]+'">'+profiles[i][0]+' · '+relation(i)+'</button>').join('');
-const page=(p,text)=>'<a href="bok.html#'+p+'" class="text">'+text+' →</a>';
+const page=(p,text)=>'<a href="utgave.html#'+p+'" class="text">'+text+' →</a>';
 function render(){
  const n=ids.indexOf(focus),[name,born,bio,title,p]=profiles[n];
  $('branch').innerHTML=profiles.map(([s,y],i)=>'<button data-person="'+ids[i]+'" aria-pressed="'+(i===n)+'"><i class="face '+ids[i]+'"></i><span><small>'+relation(i)+'</small><b>'+s+' Vikedal</b><span>Født i '+y+'</span></span></button>').join('');
  const pic=photos[+(n===2)];
  $('profile').dataset.portrait=focus;
- $('profile').innerHTML='<button class="image" data-photo="'+(n===2?1:0)+'" aria-label="Forstørr bildet"><img src="assets/'+pic[0]+'.jpg" alt="'+pic[1]+'"><span aria-hidden="true">⤢</span></button><div class="bio"><p class="k">'+relation(n)+' · Født i '+born+'</p><h2>'+name+' Vikedal</h2><p>'+bio+'</p>'+page(p,title)+'<div class="mini"><b>Spor i kildene</b>'+records.map(([s,,,people,pageNo],i)=>people.includes(n)?'<a href="bok.html#'+pageNo+'">'+('ABCD'[i])+'　'+s+' ↗</a>':'').join('')+'</div></div>';
- $('album').innerHTML=photos.map(([file,label,date,description,persons,pg],i)=>'<article><button class="image" data-photo="'+i+'" aria-label="Forstørr '+label+'"><img alt="'+label+'" src="assets/'+file+'.jpg"><span>⤢</span></button><p class="k">'+date+'</p><h2>'+label+'</h2><p>'+description+'</p><div>'+links(persons)+'</div>'+(i>1?'<a class="link" href="utgave.html#'+pg+'">Se i boka →</a>':page(pg,'Se i boka'))+'</article>').join('');
+ $('profile').innerHTML='<button class="image" data-photo="'+(n===2?1:0)+'" aria-label="Forstørr bildet"><img src="assets/'+pic[0]+'.jpg" alt="'+pic[1]+'"><span aria-hidden="true">⤢</span></button><div class="bio"><p class="k">'+relation(n)+' · Født i '+born+'</p><h2>'+name+' Vikedal</h2><p>'+bio+'</p>'+page(p,title)+'<div class="mini"><b>Spor i kildene</b>'+records.map(([s,,,people,pageNo],i)=>people.includes(n)?'<a href="utgave.html#'+pageNo+'">'+('ABCD'[i])+'　'+s+' ↗</a>':'').join('')+'</div></div>';
+ $('album').innerHTML=photos.map(([file,label,date,description,persons,pg],i)=>'<article><button class="image" data-photo="'+i+'" aria-label="Forstørr '+label+'"><img alt="'+label+'" src="assets/'+file+'.jpg"><span>⤢</span></button><p class="k">'+date+'</p><h2>'+label+'</h2><p>'+description+'</p><div>'+links(persons)+'</div>'+page(pg,'Se i boka')+'</article>').join('');
  $('places').innerHTML='<div class="route"><p class="k">Livs reise · 1954–1962</p><h2>Fra kaia til <em>Bergen</em><br>og hjem igjen</h2><p>Åtte år etter avreisen åpnet Liv sin egen systue i Lauvhamn.</p></div><div>'+[
-  ['1926 · Lauvhamn','På kjøkkenet til Marta','Helga låner plass til sykurset.',[0,1],4],
-  ['1954 · Bergen','En ny by','Liv skriver hjem om dagene i Bergen og jobben på en systue.',[2],6],
-  ['1962 · Lauvhamn','Egen systue','Liv vender tilbake til hjembygda.',[2],7]
+  ['1926 · Lauvhamn','På kjøkkenet til Marta','Helga låner plass til sykurset.',[0,1],14],
+  ['1954 · Bergen','En ny by','Liv skriver hjem om dagene i Bergen og jobben på en systue.',[2],27],
+  ['1962 · Lauvhamn','Egen systue','Liv vender tilbake til hjembygda.',[2],35]
  ].map(([date,s,d,people,pg])=>'<article><p class="k">'+date+'</p><h3>'+s+'</h3><p>'+d+'</p>'+links(people)+page(pg,'Side '+pg)+'</article>').join('')+'</div>';
- $('sources').innerHTML=records.map(([s,date,d,people,pg],i)=>'<article><p class="k">Kilde '+('ABCD'[i])+' · '+date+'</p>'+((i===1||i===3)?'<a class="aviskilde" href="bok.html#'+pg+'"><img alt="Se avisutklippet i boka" src="assets/avis-'+(i===1?1926:1962)+'.jpg"></a>':'')+'<h3>'+s+'</h3><p>'+d+'</p><div>'+links(people)+'</div>'+page(pg,'Åpne side '+pg)+'</article>').join('');
+ $('sources').innerHTML=records.map(([s,date,d,people,pg],i)=>'<article><p class="k">Kilde '+('ABCD'[i])+' · '+date+'</p>'+((i===1||i===3)?'<a class="aviskilde" href="utgave.html#'+pg+'"><img alt="Se avisutklippet i boka" src="assets/avis-'+(i===1?1926:1962)+'.jpg"></a>':'')+'<h3>'+s+'</h3><p>'+d+'</p><div>'+links(people)+'</div>'+page(pg,'Åpne side '+pg)+'</article>').join('');
  save();
 }
 function tab(id){

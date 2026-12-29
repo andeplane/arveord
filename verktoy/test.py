@@ -54,6 +54,16 @@ def forside(page, base):
     page.goto(base)
     expect(page.locator("h1")).to_be_visible()
     bredde(page, "Forsiden")
+    expect(page.locator(".mock a")).to_have_attribute("href", "utgave.html")
+    expect(page.locator('footer a[href^="familieboka.pdf"]')).to_be_visible()
+    page.locator(".intro a.btn").click()
+    expect(page.locator("#jump option")).to_have_count(48)
+    page.select_option("#jump", "8")
+    page.locator("#next").click()
+    expect(page.locator('section[id="9"]' if page.viewport_size["width"] < 1200 else 'section[id="10"]')).to_be_visible()
+    page.select_option("#jump", "48")
+    expect(page.locator('section[id="48"]')).to_be_visible()
+    page.goto(base)
     meny = page.locator(".burger")
     if meny.is_visible():
         meny.click()
@@ -64,9 +74,9 @@ def forside(page, base):
     page.select_option("#view", "0")
     expect(page.locator('[data-id="2"]')).to_contain_text("Datterdatter")
     page.locator('[data-id="1"]').click()
-    expect(page.locator("#life a")).to_have_attribute("href", "bok.html#5")
+    expect(page.locator("#life a")).to_have_attribute("href", "utgave.html#24")
     page.locator("#life a").click()
-    expect(page.locator('section[id="5"]')).to_be_visible()
+    expect(page.locator('section[id="24"]')).to_be_visible()
     bredde(page, "Prøveboka")
     page.go_back()
 
@@ -120,6 +130,9 @@ def familie(page, base):
     expect(page.locator("#profile h2")).to_have_text("Helga Vikedal")
     page.select_option("#viewer", "liv")
     expect(page.locator('#branch [data-person="marta"]')).to_contain_text("Mormor")
+    for selector, expected in [("#places", [14, 27, 35]), ("#sources", [5, 14, 27, 35]), ("#album", [24, 34, 12, 7])]:
+        links = page.locator(selector + " a.text").evaluate_all("links => links.map(a => a.getAttribute('href'))")
+        assert links == [f"utgave.html#{n}" for n in expected], links
     for tab in ("places", "sources", "album"):
         page.locator(f'[data-tab="{tab}"]').click()
         expect(page.locator("#" + tab)).to_be_visible()
@@ -153,7 +166,10 @@ def utklipp(page, base):
     for bok, sider in (("bok", (4, 7)), ("utgave", (14, 35))):
         for side, aar, ordet in zip(sider, (1926, 1962), ("Sykursus", "postrommet")):
             page.goto(f"{base}{bok}.html#{side}")
-            figur = page.locator(f'section[id="{side}"] .utklipp')
+            ny_side = 14 if aar == 1926 else 35
+            expect(page).to_have_url(f"{base}utgave.html#{ny_side}")
+            expect(page.locator("#jump option")).to_have_count(48)
+            figur = page.locator(f'section[id="{ny_side}"] .utklipp')
             expect(figur).to_be_visible()
             expect(figur.locator(".zoom")).to_have_attribute("href", f"assets/avis-{aar}.jpg")
             assert figur.locator("img").evaluate("async img => {await img.decode();return img.naturalWidth}") > 1000

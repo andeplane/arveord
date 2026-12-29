@@ -1,4 +1,4 @@
-"""Rebuild the typeset cover, ads, sample and full edition using local Chromium."""
+"""Rebuild the typeset cover, ads and 48-page book using local Chromium."""
 import sys,http.server,threading,functools,shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -31,17 +31,16 @@ with sync_playwright() as pl:
    p.locator('#'+name).screenshot(path=root/f'annonser/{name}.png',scale='css')
   p.close()
  if 'cover' not in sys.argv and 'press' not in sys.argv:
-  for slug,output,n in [('bok','provebok',8),('utgave','familieboka',48)]:
-   if 'sample' in sys.argv and n==48:continue
-   if 'full' in sys.argv and n==8:continue
-   p=page(f'docs/{slug}.html',1270,950,True)
-   margins=p.evaluate('''()=>Array.from(document.querySelectorAll('main section')).map((s,i)=>{
-   const bot = (s.querySelector('footer')?.getBoundingClientRect()||{top:s.getBoundingClientRect().bottom-16}).top
-   const margin=bot-Math.max(...Array.from(s.children).filter(x=>x.tagName!=='FOOTER').map(el=>el.getBoundingClientRect().bottom))
-   return [i+1,Math.round(margin)]})''')
-   print(slug,'pages',len(margins),'narrow margins',[x for x in margins if x[1]<12],flush=True)
-   assert len(margins)==n and min(x[1] for x in margins)>2
-   p.pdf(path=root/f'docs/{output}.pdf',prefer_css_page_size=True,print_background=True,tagged=True)
-   p.close()
+  p=page('docs/utgave.html',1270,950,True)
+  margins=p.evaluate('''()=>Array.from(document.querySelectorAll('main section')).map((s,i)=>{
+  const bot = (s.querySelector('footer')?.getBoundingClientRect()||{top:s.getBoundingClientRect().bottom-16}).top
+  const margin=bot-Math.max(...Array.from(s.children).filter(x=>x.tagName!=='FOOTER').map(el=>el.getBoundingClientRect().bottom))
+  return [i+1,Math.round(margin)]})''')
+  print('utgave','pages',len(margins),'narrow margins',[x for x in margins if x[1]<12],flush=True)
+  assert len(margins)==48 and min(x[1] for x in margins)>2
+  pdf=root/'docs/familieboka.pdf'
+  p.pdf(path=pdf,prefer_css_page_size=True,print_background=True,tagged=True)
+  shutil.copyfile(pdf,root/'docs/provebok.pdf')
+  p.close()
  b.close()
 server.shutdown()

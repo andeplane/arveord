@@ -1,6 +1,6 @@
 # Arveord
 
-[Åpne Arveord](https://andeplane.github.io/arveord/) · [Bla i prøveboka](https://andeplane.github.io/arveord/bok.html) · [Last ned PDF](https://andeplane.github.io/arveord/provebok.pdf)
+[Åpne Arveord](https://andeplane.github.io/arveord/) · [Bla i alle 48 sidene](https://andeplane.github.io/arveord/utgave.html) · [Last ned PDF](https://andeplane.github.io/arveord/familieboka.pdf)
 
 Personlig slektsbok, slektstre og familiearkiv. Prosjektdata lagres lokalt i fanen. Ingen betalinger, e-postutsending eller fysiske ordrer utføres.
 
@@ -16,7 +16,7 @@ Se [kampanjemotivene](annonser/). DM Sans og Source Serif 4 ligger under docs/as
 
 ## Utgaver og publisering
 
-[Les alle 48 sider](https://andeplane.github.io/arveord/utgave.html) · [Familieboka i PDF](https://andeplane.github.io/arveord/familieboka.pdf) · [Familiearkiv](https://andeplane.github.io/arveord/familie.html)
+Prøveboka og [familiearkivet](https://andeplane.github.io/arveord/familie.html) bruker den samme boka på 48 sider. Eldre lenker til `bok.html` åpner riktig avsnitt i `utgave.html`. Trykkverktøyet oppdaterer både `familieboka.pdf` og det gamle filnavnet `provebok.pdf` fra samme utgave.
 
 Bruk Python 3, Playwright og Chromium. Kjør `python3 verktoy/trykk.py` når bok, omslag eller annonser endres. Kjør `python3 verktoy/test.py` for å teste lokalt. Lag en commit på main og kjør `python3 verktoy/publiser.py`. Det publiserer main og oppdaterer gh-pages med nøyaktig innhold fra docs. GitHub Pages bygger automatisk fra gh-pages. Bruk `python3 verktoy/test.py https://andeplane.github.io/arveord/` for å teste nettversjonen.
 
@@ -28,4 +28,4 @@ Bruk Python 3, Playwright og Chromium. Kjør `python3 verktoy/trykk.py` når bok
 
 ## Aviser
 
-[Avskriftene](docs/aviser.js) brukes både i leseren og i [satsfilen](verktoy/avis.html). Kjør `python3 verktoy/trykk.py` for å bygge utklipp, omslag, annonser og begge PDF-ene i riktig rekkefølge. Til avishodet fra 1926 brukes UnifrakturMaguntia med [OFL-lisens](verktoy/fraktur-OFL.txt).
+[Avskriftene](docs/aviser.js) brukes både i leseren og i [satsfilen](verktoy/avis.html). Kjør `python3 verktoy/trykk.py` for å bygge utklipp, omslag, annonser og PDF-en i riktig rekkefølge. Til avishodet fra 1926 brukes UnifrakturMaguntia med [OFL-lisens](verktoy/fraktur-OFL.txt).

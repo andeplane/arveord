@@ -1,0 +1,26 @@
+const $=id=>document.getElementById(id);
+const rel=[['Deg','Datter','Datterdatter'],['Mor','Deg','Datter'],['Mormor','Mor','Deg']];
+const stories=[
+ ['1879','Marta','I 1926 lånte Marta ut kjøkkenet sitt til bygdas sykurs. På en av regningslappene skrev hun ned hvor mange kaffekopper hun manglet.','Les den første notisen',4],
+ ['1903','Helga','Helga holdt sykurs hjemme hos moren. Da datteren Liv dro til byen, rettet hun på kragen hennes en siste gang.','Les om avskjeden',5],
+ ['1930','Liv','Liv reiste til Bergen i 1954 med en koffert og en rutete kjole. Åtte år senere åpnet hun systue hjemme ved kaia.','Les avisutklippet',7]];
+const people=document.querySelectorAll('.branch button');
+function update(){
+ people.forEach((button,i)=>button.querySelector('span').textContent=rel[+$('view').value][i]);
+}
+people.forEach((button,i)=>button.onclick=()=>{
+ people.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+ const [year,name,bio,label,page]=stories[i];
+ $('life').innerHTML='<p class="k">'+year+' · Lauvhamn</p><h3>'+name+' Vikedal</h3><p>'+bio+'</p><a class="link" href="bok.html#'+page+'">'+label+' →</a>';
+});
+$('view').onchange=update; update();
+const number=new Intl.NumberFormat('nb-NO',{maximumFractionDigits:2});
+function share(){const n=+$('n').value;$('share').textContent=n+(n===1?' giver':' givere')+' · '+number.format(14900/n)+' kr per person'}
+$('n').oninput=share; share();
+$('ask').onclick=()=>$('planner').showModal();
+$('gift').onchange=()=>{
+ const v=$('gift').valueAsDate;
+ if(!v){$('date').textContent='Sett av åtte uker som et foreløpig anslag.';return}
+ v.setUTCDate(v.getUTCDate()-56);
+ $('date').textContent=(v.getTime()<Date.now()?'Det kan bli knapt med tid. Anbefalt oppstart var ':'Planlegg oppstart senest ')+v.toLocaleDateString('nb-NO',{dateStyle:'long',timeZone:'UTC'})+'. Dato må avtales før kjøp.';
+};

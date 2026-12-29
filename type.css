@@ -1,0 +1,16 @@
+@font-face{font-family:Arv;src:url(assets/serif.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:Arv;src:url(assets/serif-i.woff2);font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Sans;src:url(assets/sans.woff2);font-display:swap}
+@font-face{font-family:Sans;src:url(assets/sans-b.woff2);font-weight:550 800;font-display:swap}
+*{box-sizing:border-box} :root{--ink:#462638;--cream:#f8f4ed;--brass:#965132;--hair:#d9cdc1;--body:#483e3b}
+body{font:17px/1.55 Sans,sans-serif;color:var(--body);background:var(--cream);margin:0}
+body,h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3,blockquote,.serif{font-family:Arv,Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.04;color:var(--ink);text-wrap:balance}
+em{font-family:Arv,Georgia,serif;color:var(--brass)}
+b,strong{font-weight:600}
+a{color:inherit;text-underline-offset:4px}
+.brand{display:flex;align-items:center;gap:.24em;text-decoration:none;font:34px/1 Arv;color:var(--ink);letter-spacing:-.05em}
+.brand img{width:1.05em}
+.k{color:var(--brass);font:600 12px/1.4 Sans;letter-spacing:.15em;text-transform:uppercase}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b56731;outline-offset:4px}

@@ -9,7 +9,9 @@ const profiles=[
 const kin=[['Deg','Datter','Datterdatter'],['Mor','Deg','Datter'],['Mormor','Mor','Deg']];
 const photos=[
  ['kaia','Tre generasjoner på kaia','Lauvhamn · Sommeren 1954','Fra venstre står Helga, Liv og Marta. Årstallet bygger på det familien forteller.',[1,2,0],5],
- ['systue','Det gamle postrommet','Lauvhamn · September 1962','Liv ved arbeidsbordet. I avisa nevnes også et mulig kveldskurs.',[2],7]
+ ['systue','Det gamle postrommet','Lauvhamn · September 1962','Liv ved arbeidsbordet. I avisa nevnes også et mulig kveldskurs.',[2],7],
+ ['kjokken','Koppene på kjøkkenbordet','Lauvhamn · Udatert','Helga og Marta med to kopper med samme blomsterkant.',[1,0],12],
+ ['syskrin','Martas syskrin','Familiealbumet','Saksen, trådsnellene og den lyse knappen ved konvolutten.',[0],7]
 ];
 const records=[
  ['Familiens slektsskisse','Familiearkivet','Skissen knytter de tre generasjonene sammen. Navnene i albumet forteller hvem som står på kaia.',[0,1,2],3],
@@ -37,14 +39,14 @@ function render(){
  $('branch').innerHTML=profiles.map(([s,y],i)=>'<button data-person="'+ids[i]+'" aria-pressed="'+(i===n)+'"><i class="face '+ids[i]+'"></i><span><small>'+relation(i)+'</small><b>'+s+' Vikedal</b><span>Født i '+y+'</span></span></button>').join('');
  const pic=photos[+(n===2)];
  $('profile').dataset.portrait=focus;
- $('profile').innerHTML='<button class="image" data-photo="'+(n===2?1:0)+'" aria-label="Forstørr bildet"><img src="assets/'+pic[0]+'.png" alt="'+pic[1]+'"><span aria-hidden="true">⤢</span></button><div class="bio"><p class="k">'+relation(n)+' · Født i '+born+'</p><h2>'+name+' Vikedal</h2><p>'+bio+'</p>'+page(p,title)+'<div class="mini"><b>Spor i kildene</b>'+records.map(([s,,,people,pageNo],i)=>people.includes(n)?'<a href="bok.html#'+pageNo+'">'+('ABCD'[i])+'　'+s+' ↗</a>':'').join('')+'</div></div>';
- $('album').innerHTML=photos.map(([file,label,date,description,persons,pg],i)=>'<article><button class="image" data-photo="'+i+'" aria-label="Forstørr '+label+'"><img alt="'+label+'" src="assets/'+file+'.png"><span>⤢</span></button><p class="k">'+date+'</p><h2>'+label+'</h2><p>'+description+'</p><div>'+links(persons)+'</div>'+page(pg,'Se i boka')+'</article>').join('');
+ $('profile').innerHTML='<button class="image" data-photo="'+(n===2?1:0)+'" aria-label="Forstørr bildet"><img src="assets/'+pic[0]+'.jpg" alt="'+pic[1]+'"><span aria-hidden="true">⤢</span></button><div class="bio"><p class="k">'+relation(n)+' · Født i '+born+'</p><h2>'+name+' Vikedal</h2><p>'+bio+'</p>'+page(p,title)+'<div class="mini"><b>Spor i kildene</b>'+records.map(([s,,,people,pageNo],i)=>people.includes(n)?'<a href="bok.html#'+pageNo+'">'+('ABCD'[i])+'　'+s+' ↗</a>':'').join('')+'</div></div>';
+ $('album').innerHTML=photos.map(([file,label,date,description,persons,pg],i)=>'<article><button class="image" data-photo="'+i+'" aria-label="Forstørr '+label+'"><img alt="'+label+'" src="assets/'+file+'.jpg"><span>⤢</span></button><p class="k">'+date+'</p><h2>'+label+'</h2><p>'+description+'</p><div>'+links(persons)+'</div>'+(i>1?'<a class="link" href="utgave.html#'+pg+'">Se i boka →</a>':page(pg,'Se i boka'))+'</article>').join('');
  $('places').innerHTML='<div class="route"><p class="k">Livs reise · 1954–1962</p><h2>Fra kaia til <em>Bergen</em><br>og hjem igjen</h2><p>Åtte år etter avreisen åpnet Liv sin egen systue i Lauvhamn.</p></div><div>'+[
   ['1926 · Lauvhamn','På kjøkkenet til Marta','Helga låner plass til sykurset.',[0,1],4],
   ['1954 · Bergen','En ny by','Liv skriver hjem om dagene i Bergen og jobben på en systue.',[2],6],
   ['1962 · Lauvhamn','Egen systue','Liv vender tilbake til hjembygda.',[2],7]
  ].map(([date,s,d,people,pg])=>'<article><p class="k">'+date+'</p><h3>'+s+'</h3><p>'+d+'</p>'+links(people)+page(pg,'Side '+pg)+'</article>').join('')+'</div>';
- $('sources').innerHTML=records.map(([s,date,d,people,pg],i)=>'<article><p class="k">Kilde '+('ABCD'[i])+' · '+date+'</p><h3>'+s+'</h3><p>'+d+'</p><div>'+links(people)+'</div>'+page(pg,'Åpne side '+pg)+'</article>').join('');
+ $('sources').innerHTML=records.map(([s,date,d,people,pg],i)=>'<article><p class="k">Kilde '+('ABCD'[i])+' · '+date+'</p>'+((i===1||i===3)?'<a class="aviskilde" href="bok.html#'+pg+'"><img alt="Se avisutklippet i boka" src="assets/avis-'+(i===1?1926:1962)+'.jpg"></a>':'')+'<h3>'+s+'</h3><p>'+d+'</p><div>'+links(people)+'</div>'+page(pg,'Åpne side '+pg)+'</article>').join('');
  save();
 }
 function tab(id){
@@ -68,7 +70,7 @@ document.querySelector('main').onclick=e=>{
  if(photo!==undefined){
   const [file,label,date,desc]=photos[+photo];
   const modal=$('photo'),image=modal.querySelector('img');
-  image.alt=label;image.src='assets/'+file+'.png';
+  image.alt=label;image.src='assets/'+file+'.jpg';
   modal.querySelector('p').textContent=date+' · '+desc;
   modal.showModal();
  }

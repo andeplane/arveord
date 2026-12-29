@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
 <title>Bokprosjektet · Arveord</title>
-<link rel="stylesheet" href="type.css">
-<link rel="stylesheet" href="prosjekt.css">
+<link rel="stylesheet" href="type.css?v=4">
+<link rel="stylesheet" href="prosjekt.css?v=4">
 <link rel="icon" href="assets/merke.svg">
-<script defer src="prosjekt.js?v=3"></script>
+<script defer src="prosjekt.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -36,7 +36,7 @@
   <div class="pages">
    <section class="stage" aria-labelledby="findings-title">
     <figure class="hero">
-     <img src="assets/kaia.png" alt="Helga, Liv og Marta på kaia ved fjordbåten">
+     <img src="assets/kaia.jpg" alt="Helga, Liv og Marta på kaia ved fjordbåten">
      <figcaption>Helga, Liv og Marta · Lauvhamn, 1954</figcaption>
     </figure>
     <p class="k">Fra fotoalbumet til arkivet</p>
@@ -46,6 +46,7 @@
      <details>
       <summary><span>1926</span><b>Sykurset hjemme hos Marta</b></summary>
       <div><p class="k">Kilde B · Avis</p><h3>Lauvhamn Tidende</h3><small>6. februar 1926 · Side 3</small>
+      <a class="notis" href="utgave.html#14"><img src="assets/avis-1926.jpg" alt="Åpne avisutklippet fra 1926 i boka"></a>
       <p>Notisen forteller at Helga Vikedal skal holde sykurs hos sin mor Marta. De seks elevplassene kan forklare listen med åtte navn når vi teller med mor og datter. Vi vet ikke hvem som faktisk møtte.</p>
       <a href="utgave.html#14">Les avisutklippet på side 14 →</a></div>
      </details>
@@ -65,6 +66,7 @@
      <details>
       <summary><span>1962</span><b>Tilbake ved kaia</b></summary>
       <div><p class="k">Kilde D · Avis</p><h3>Lauvhamn Tidende</h3><small>7. september 1962 · Side 2</small>
+      <a class="notis" href="utgave.html#35"><img src="assets/avis-1962.jpg" alt="Åpne avisutklippet fra 1962 i boka"></a>
       <p>En avisnotis forteller at Liv har flyttet hjem etter åtte år i Bergen. Hun skal åpne systue i det gamle postrommet. Hun planlegger også et kurs i omsøm, akkurat som moren.</p>
       <a href="utgave.html#35">Les notisen på side 35 →</a></div>
      </details>
@@ -74,7 +76,7 @@
    <section class="stage" aria-labelledby="proof-title" hidden>
     <p class="k">Familiens gjennomgang</p><h2 id="proof-title" tabindex="-1">Før boka går i trykken</h2>
     <p>Les gjennom navn, årstall og bildetekster. På side 2 kan du gi boka et personlig preg.</p>
-    <a id="reader" href="utgave.html" class="reader"><img src="assets/kaia.png" alt=""><span><b>Der båten la til</b>Les alle 48 sider</span><span aria-hidden="true">↗</span></a>
+    <a id="reader" href="utgave.html" class="reader"><img src="assets/kaia.jpg" alt=""><span><b>Der båten la til</b>Les alle 48 sider</span><span aria-hidden="true">↗</span></a>
     <div class="edit">
      <label class="k" for="greeting">Side 2 · Personlig hilsen</label>
      <p class="to">Til <span id="recipient"></span></p>
@@ -109,7 +111,7 @@
    </section>
    <section class="stage" aria-labelledby="delivery-title" hidden>
     <figure class="hero">
-     <img src="assets/systue.png" alt="Liv ved arbeidsbordet i systua i Lauvhamn">
+     <img src="assets/systue.jpg" alt="Liv ved arbeidsbordet i systua i Lauvhamn">
      <figcaption>Liv i systua</figcaption>
     </figure>
     <p class="k">Fra trykkeriet</p>
@@ -121,12 +123,12 @@
   </div>
   <aside id="shelf">
    <div class="cover">
-    <img src="assets/omslag.jpg" alt="Forsiden av Der båten la til">
+    <img src="assets/omslag.jpg?v=4" alt="Forsiden av Der båten la til">
     <div><p class="k">Familieboka</p><h3>Der båten<br><i>la til</i></h3><p>48 sider · Stiv perm</p></div>
    </div>
    <dl id="summary"></dl>
    <a href="utgave.html" class="outline">Bla i boka <span>↗</span></a>
-   <a id="pdf" href="familieboka.pdf" download>Last ned standardutgaven · PDF ↓</a>
+   <a id="pdf" href="familieboka.pdf?v=4" download>Last ned standardutgaven · PDF ↓</a>
    <p class="sub">PDF-filen har standardhilsen. Den personlige hilsenen vises i nettutgaven.</p>
    <div class="archive"><h3>Familiens arkiv</h3><p>Se slektstreet, albumet og stedene. Velg hvem du vil dele med.</p><a href="familie.html">Åpne familieportalen →</a></div>
   </aside>

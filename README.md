@@ -19,3 +19,13 @@ Se [kampanjemotivene](annonser/). DM Sans og Source Serif 4 ligger under docs/as
 [Les alle 48 sider](https://andeplane.github.io/arveord/utgave.html) · [Familieboka i PDF](https://andeplane.github.io/arveord/familieboka.pdf) · [Familiearkiv](https://andeplane.github.io/arveord/familie.html)
 
 Bruk Python 3, Playwright og Chromium. Kjør `python3 verktoy/trykk.py` når bok, omslag eller annonser endres. Kjør `python3 verktoy/test.py` for å teste lokalt. Lag en commit på main og kjør `python3 verktoy/publiser.py`. Det publiserer main og oppdaterer gh-pages med nøyaktig innhold fra docs. GitHub Pages bygger automatisk fra gh-pages. Bruk `python3 verktoy/test.py https://andeplane.github.io/arveord/` for å teste nettversjonen.
+
+## Finn et slektstre
+
+Åpne repoet i Codex og skriv `$slektstre Finn anene mine. Spør meg om det du trenger først.` Du kan også be om bare morssiden eller et annet antall ledd. [Skillen](.agents/skills/slektstre/SKILL.md) følger som standard begge sider fem generasjoner opp. Den skiller mellom det familien forteller, dokumenterte foreldreledd og spor som må undersøkes.
+
+[Dataformatet](.agents/skills/slektstre/references/tre-og-kilder.md) brukes til å lage en lokal, interaktiv anetavle med kildehenvisninger. Kjør testene med `python3 .agents/skills/slektstre/scripts/test_lag_tre.py`. Hold persondata og resultatfiler utenfor repoet.
+
+## Aviser
+
+[Avskriftene](docs/aviser.js) brukes både i leseren og i [satsfilen](verktoy/avis.html). Kjør `python3 verktoy/trykk.py` for å bygge utklipp, omslag, annonser og begge PDF-ene i riktig rekkefølge. Til avishodet fra 1926 brukes UnifrakturMaguntia med [OFL-lisens](verktoy/fraktur-OFL.txt).

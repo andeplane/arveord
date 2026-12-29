@@ -47,7 +47,7 @@ legend{padding:0}
 .people input{position:absolute;accent-color:var(--ink);top:11px;right:11px;width:19px;height:19px;margin:0}
 .people strong{display:block;font:26px Arv;color:var(--ink)}
 .people small{display:block;margin:0}
-.face{width:74px;height:74px;display:block;border-radius:50%;background-image:url(assets/kaia.png);background-size:390% auto}
+.face{width:74px;height:74px;display:block;border-radius:50%;background-image:url(assets/kaia.jpg);background-size:390% auto}
 .marta{background-position:80% 19%}
 .helga{background-position:23% 12%}
 .liv{background-position:49% 9%}

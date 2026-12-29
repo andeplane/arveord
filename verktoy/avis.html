@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8"><title>Lauvhamn Tidende</title>
+<style>
+@font-face{font-family:Fraktur;src:url(fraktur.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#fcf8ef;color:#231f19;font:21px/1.08 'Liberation Serif',serif}
+article{width:590px;isolation:isolate;position:relative;padding:16px 25px 20px 23px;margin:24px;overflow:hidden;background:url(avispapir.png) center / 100% 100%}
+article::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(avispapir.png) center / cover;mix-blend-mode:screen;opacity:.105;transform:rotate(180deg)}
+.print{mix-blend-mode:multiply;filter:url(#inking);transform:rotate(-.32deg);opacity:.96}
+h1,h2,p{padding:0;margin:0}
+h1{font:51px/.94 Fraktur;text-align:center;letter-spacing:-1.8px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}
+header i{font-size:16px;line-height:1.1;border-block:1px solid;padding:3px 1px;letter-spacing:.08em}
+time{display:block;text-align:center;margin:4px auto 7px;font-weight:bold;font-size:16px;letter-spacing:.02em;padding:3px 0;border-top:3px double;border-bottom:1.5px solid}
+h2{font-size:37px;letter-spacing:-1px;text-align:center;margin:10px 0 6px}
+p{text-align:justify;hyphens:auto;letter-spacing:-.4px}
+#old p{font-size:24px;line-height:1.1;letter-spacing:.01em;padding:0 13px}
+#old h2{letter-spacing:.005em}
+#old h2::after{content:"";display:block;width:74px;border-bottom:1.4px solid;margin:6px auto 8px}
+#old section{border:1.4px solid;outline:.8px solid;outline-offset:3px;padding:1px 5px 13px;margin:13px 5px 4px}
+#later{background-color:#f3f3e9;background-blend-mode:luminosity;background-size:132% 111%;background-position:86% 93%;color:#181818;padding-inline:20px 23px}
+#later::after{opacity:.065}
+#later .print{transform:rotate(.28deg)}
+#later header{font-size:15px;font-weight:bold;border-bottom:3px double;padding:2px 0 6px;gap:6px}
+#later header span:first-child{text-align:left}
+#later header span:last-child{text-align:right}
+#later h1{font:900 22px/1 'Liberation Serif',serif;letter-spacing:.085em;text-transform:uppercase}
+#later h2{font-size:36px;letter-spacing:-1.35px;line-height:.98;margin:10px 0 9px;transform:scaleY(1.06)}
+#later p{column-count:2;column-gap:16px;column-rule:1px solid #473c34;margin-top:8px;border-bottom:1px solid;padding:0 0 8px;line-height:1.055;font-size:21.5px}
+figcaption{font-size:16px;font-style:italic;border-bottom:1px solid;padding:3px 0}
+.halftone{position:relative;filter:contrast(2.5);overflow:hidden}
+.halftone img{display:block;width:100%;height:235px;object-fit:cover;object-position:50% 14%;filter:grayscale(1) contrast(1.12) brightness(.965) blur(.6px)}
+.halftone::after{content:'';position:absolute;inset:-55%;background:radial-gradient(circle,#090909,#f9f9f9 68%);background-size:3.3px 3.3px;transform:rotate(32deg);mix-blend-mode:hard-light;opacity:.46}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="inking" x="-2%" y="-3%" width="104%" height="106%" color-interpolation-filters="sRGB">
+<feTurbulence baseFrequency=".55 .79" type="fractalNoise" numOctaves="3" seed="13" result="flecks"/>
+<feDisplacementMap in="SourceGraphic" in2="flecks" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+<feGaussianBlur stdDeviation=".27"/>
+</filter>
+</svg>
+<article id="old"><div class="print">
+<header><i>Lørdag</i><h1>Lauvhamn Tidende</h1><i>Side 3</i></header>
+<time>6. februar 1926.</time>
+<section><h2></h2><p></p></section>
+</div></article>
+<article id="later"><div class="print">
+<header><span>Fredag 7. sept. 1962</span><h1>Lauvhamn Tidende</h1><span>Side 2</span></header>
+<h2></h2><div class="halftone"><img src="../docs/assets/systue.jpg" alt=""></div>
+<figcaption>Liv Vikedal ved arbeidsbordet.</figcaption><p></p>
+</div></article>
+<script src="../docs/aviser.js"></script>
+<script>
+function tornEdge(block,seed){
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const pts=[];
+ for(let side=0;side<4;side++){
+   for(let i=0;i<190;i++){
+    const v=i*100/190,d=.18+rand()*.26+.11*Math.sin(i*.12+side)+.003*i*(side===1?.25:1)+(rand()<.05?rand()*.6:0);
+    const [x,y]=[[v,d],[100-d,v],[100-v,100-d],[d,100-v]][side];
+    pts.push(x+'% '+y+'%');
+   }
+ }
+ block.style.clipPath='polygon('+pts.join(',')+')';
+}
+for(const [i,b] of [...document.querySelectorAll('article')].entries()){
+ const item=aviser[i===0?1926:1962];
+ b.querySelector('h2').textContent=item.tittel+(i===0?'.':'');
+ b.querySelector('p').textContent=item.tekst;
+ tornEdge(b,i+3);
+}
+</script>
+</body></html>

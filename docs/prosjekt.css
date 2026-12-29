@@ -136,3 +136,5 @@ dialog::backdrop{background:#2b1a26a3}
  .cover img{width:85px}
  #pdf{font-size:14px}
 }
+
+.notis img{display:block;width:min(100%,420px);margin:14px 0;mix-blend-mode:multiply}

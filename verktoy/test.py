@@ -127,7 +127,9 @@ def familie(page, base):
     page.locator('#album [data-photo="0"]').click()
     expect(page.locator("#photo img")).to_be_visible()
     page.locator("#photo .x").click()
-    page.locator('#album [data-person="marta"]').click()
+    expect(page.locator("#album article")).to_have_count(4)
+    expect(page.locator("#sources .aviskilde")).to_have_count(2)
+    page.locator('#album article').first.locator('[data-person="marta"]').click()
     expect(page.locator("#profile h2")).to_have_text("Marta Vikedal")
     bredde(page, "Familietre")
     page.evaluate("history.replaceState(null, '', '?test=demo#del')")
@@ -145,6 +147,19 @@ def familie(page, base):
     tekst = fil.value.path().read_text(encoding="utf8")
     assert tekst.count(" INDI") == 3 and tekst.count(" FAM\n") == 2
     assert tekst.strip().endswith("0 TRLR") and "Helga /Vikedal/" in tekst
+
+
+def utklipp(page, base):
+    for bok, sider in (("bok", (4, 7)), ("utgave", (14, 35))):
+        for side, aar, ordet in zip(sider, (1926, 1962), ("Sykursus", "postrommet")):
+            page.goto(f"{base}{bok}.html#{side}")
+            figur = page.locator(f'section[id="{side}"] .utklipp')
+            expect(figur).to_be_visible()
+            expect(figur.locator(".zoom")).to_have_attribute("href", f"assets/avis-{aar}.jpg")
+            assert figur.locator("img").evaluate("async img => {await img.decode();return img.naturalWidth}") > 1000
+            figur.locator("summary").click()
+            expect(figur.locator("details h3")).to_contain_text(ordet)
+            bredde(page, f"Avskrift {aar} i {bok}")
 
 
 def sjekk(browser, base, width):
@@ -172,8 +187,9 @@ def sjekk(browser, base, width):
         gave = forside(page, base)
         bestilling(page, gave)
         familie(page, base)
+        utklipp(page, base)
         assert not feil, feil
-        print(f"{width} px · Forside, gaveplanlegger, bestilling og familiearkiv OK")
+        print(f"{width} px · Forside, gaveplanlegger, bestilling, familiearkiv og avisutklipp OK")
     finally:
         context.close()
 

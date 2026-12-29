@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slektstre"
+  short_description: "Finn fem generasjoner med norske kilder"
+  default_prompt: "Bruk $slektstre til å finne anene til en person. Spør meg om det du trenger for å komme i gang, og følg begge sider fem generasjoner opp."

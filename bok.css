@@ -25,7 +25,7 @@ aside p,.refs p{font:15px/1.5 Sans;margin-top:7px;letter-spacing:0}
 .person p{font-size:19px}
 .line h2{margin-bottom:47px}
 .line>small{margin:24px 0}
-.paper{background:#ede5d4;padding:18px 23px 20px;color:#332e2a;margin:22px 0 16px;box-shadow:2px 4px 8px #42260d13;transform:rotate(-.7deg)}
+.paper{background:#ede5d4;padding:18px 23px 20px;color:#332e2a;margin:22px 0 16px;box-shadow:2px 4px 8px #42260d13;transform:none}
 .paper small{font:600 10px/1.35 Sans;letter-spacing:.08em;text-transform:uppercase}
 .mast{font:bold 29px Georgia,serif;letter-spacing:-.05em;text-align:center;border-block:3px double;margin-top:7px;line-height:1.15;padding:3px}
 .stamp{text-align:center;font:12px Georgia;border-bottom:1px solid;padding:4px}

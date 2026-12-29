@@ -20,7 +20,21 @@ $('n').oninput=share; share();
 $('ask').onclick=()=>$('planner').showModal();
 $('gift').onchange=()=>{
  const v=$('gift').valueAsDate;
- if(!v){$('date').textContent='Sett av åtte uker som et foreløpig anslag.';return}
+ if(!v){$('date').textContent='Beregn åtte uker fra oppstart til levering.';return}
  v.setUTCDate(v.getUTCDate()-56);
  $('date').textContent=(v.getTime()<Date.now()?'Det kan bli knapt med tid. Anbefalt oppstart var ':'Planlegg oppstart senest ')+v.toLocaleDateString('nb-NO',{dateStyle:'long',timeZone:'UTC'})+'. Dato må avtales før kjøp.';
 };
+$('plan-order').onclick=()=>{
+  try{sessionStorage.setItem('arveord.plan',JSON.stringify({givers:+$('n').value,date:$('gift').value}))}catch{}
+};
+const toggle=document.querySelector('.burger');
+function openMenu(visible){
+  toggle.setAttribute('aria-expanded',String(visible));
+  $('menu').classList.toggle('visible',visible);
+}
+toggle.onclick=()=>openMenu(toggle.getAttribute('aria-expanded')!=='true');
+$('menu').onclick=()=>openMenu(false);
+window.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('menu').classList.contains('visible')){openMenu(false);toggle.focus()}
+});
+document.addEventListener('click',event=>{if(!event.target.closest('header'))openMenu(false)});

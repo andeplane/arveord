@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+<title>Bokprosjektet · Arveord</title>
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="prosjekt.css">
+<link rel="icon" href="assets/merke.svg">
+<script defer src="prosjekt.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><img alt="" src="assets/merke.svg">Arveord</a>
+ <nav aria-label="Utforsk familien"><a href="utgave.html">Les boka</a><a href="familie.html">Slektstre ↗</a></nav>
+</header>
+<main>
+ <div class="intro">
+  <div><p class="k">Bokprosjekt</p><h1>Familien <em>Vikedal</em></h1></div>
+  <p class="notice">Følg sporene i arkivet, les gjennom boka og legg til din egen hilsen.</p>
+ </div>
+ <noscript>Slå på JavaScript for å åpne prosjektet.</noscript>
+ <p id="warning" role="alert" hidden>Valgene kan ikke lagres i denne fanen. Når du går til en annen side, vil den kunne vise standardeksemplet.</p>
+ <nav aria-label="Framdrift" class="steps">
+  <ol>
+   <li><button data-step="0"><span>1</span>Arkivfunn</button></li>
+   <li><button data-step="1" disabled><span>2</span>Korrektur</button></li>
+   <li><button data-step="2" disabled><span>3</span>Trykk</button></li>
+   <li><button data-step="3" disabled><span>4</span>Levering</button></li>
+  </ol>
+ </nav>
+ <div class="layout">
+  <div class="pages">
+   <section class="stage" aria-labelledby="findings-title">
+    <figure class="hero">
+     <img src="assets/kaia.png" alt="Helga, Liv og Marta på kaia ved fjordbåten">
+     <figcaption>Helga, Liv og Marta · Lauvhamn, 1954</figcaption>
+    </figure>
+    <p class="k">Fra fotoalbumet til arkivet</p>
+    <h2 id="findings-title" tabindex="-1">Hvem tok båten?</h2>
+    <p>Vi begynner med et bilde uten navn på baksiden. En avis, et brev og en pakke med hyssing gir oss fire spor. Åpne dem for å se hva som kan stå i boka.</p>
+    <div class="evidence">
+     <details>
+      <summary><span>1926</span><b>Sykurset hjemme hos Marta</b></summary>
+      <div><p class="k">Kilde B · Avis</p><h3>Lauvhamn Tidende</h3><small>6. februar 1926 · Side 3</small>
+      <p>Notisen forteller at Helga Vikedal skal holde sykurs hos sin mor Marta. De seks elevplassene kan forklare listen med åtte navn når vi teller med mor og datter. Vi vet ikke hvem som faktisk møtte.</p>
+      <a href="utgave.html#14">Les avisutklippet på side 14 →</a></div>
+     </details>
+     <details class="unknown">
+      <summary><span>1954</span><b>Hva var i pakken?<small>Uavklart</small></b></summary>
+      <div><p class="k">Familiebildet · Uavklart</p>
+      <p>På bildet holder Marta en pakke med hyssing rundt. I brevene fra Bergen finner vi ingen omtale av innholdet. Vi lar spørsmålet stå åpent. Boka viser pakken slik den ser ut på bildet.</p>
+      <a href="utgave.html#24">Se avskjeden på side 24 →</a></div>
+     </details>
+     <details>
+      <summary><span>1954</span><b>Brevet som avslører hvem som reiste</b></summary>
+      <div><p class="k">Kilde C · Brev fra Bergen</p>
+      <blockquote>«Du kan si til mormor at jeg kom vel fram.»</blockquote>
+      <p>Liv skrev hjem 17. juni. Nederst i brevet forteller hun at hun skal møte på systua mandag. Nå har vi navnet på den som reiste og en grunn til turen.</p>
+      <a href="utgave.html#27">Les brevet på side 27 →</a></div>
+     </details>
+     <details>
+      <summary><span>1962</span><b>Tilbake ved kaia</b></summary>
+      <div><p class="k">Kilde D · Avis</p><h3>Lauvhamn Tidende</h3><small>7. september 1962 · Side 2</small>
+      <p>En avisnotis forteller at Liv har flyttet hjem etter åtte år i Bergen. Hun skal åpne systue i det gamle postrommet. Hun planlegger også et kurs i omsøm, akkurat som moren.</p>
+      <a href="utgave.html#35">Les notisen på side 35 →</a></div>
+     </details>
+    </div>
+    <div class="actions"><button class="btn" id="to-proof">Se korrekturen <span>→</span></button></div>
+   </section>
+   <section class="stage" aria-labelledby="proof-title" hidden>
+    <p class="k">Familiens gjennomgang</p><h2 id="proof-title" tabindex="-1">Før boka går i trykken</h2>
+    <p>Les gjennom navn, årstall og bildetekster. På side 2 kan du gi boka et personlig preg.</p>
+    <a id="reader" href="utgave.html" class="reader"><img src="assets/kaia.png" alt=""><span><b>Der båten la til</b>Les alle 48 sider</span><span aria-hidden="true">↗</span></a>
+    <div class="edit">
+     <label class="k" for="greeting">Side 2 · Personlig hilsen</label>
+     <p class="to">Til <span id="recipient"></span></p>
+     <textarea id="greeting" maxlength="240" rows="4" autocomplete="off" aria-describedby="counter"></textarea>
+     <div class="line"><span id="sender"></span><small id="counter"></small></div>
+     <div class="controls"><button class="outline" id="save-greeting">Lagre hilsen</button><a id="dedication" href="utgave.html#2">Se side 2 ↗</a></div>
+     <p class="sub" id="saved" role="status"></p>
+    </div>
+    <div id="revision">
+     <h3>Merknad til korrekturen</h3>
+     <p class="sub">Noter det du vil undersøke før godkjenning. Kryss av når merknaden er avklart.</p>
+     <label for="note">Merknad <small>Valgfritt</small></label>
+     <textarea id="note" rows="3" maxlength="500" placeholder="For eksempel «Sjekk årstallet ved avisutklippet på side 35.»" autocomplete="off"></textarea>
+     <button class="text" id="save-note">Lagre merknad</button>
+     <p class="sub" role="status" id="note-status"></p>
+     <div id="saved-note" hidden>
+      <p id="note-text"></p>
+      <label class="check"><input type="checkbox" id="resolved">Jeg har gått gjennom merknaden</label>
+     </div>
+    </div>
+    <p id="approval-info" class="sub" role="status"></p>
+    <div class="actions"><button class="text" data-back="0">← Kildene</button><button class="btn" id="approve">Godkjenn korrekturen <span>→</span></button></div>
+   </section>
+   <section class="stage" aria-labelledby="print-title" hidden>
+    <div class="stamp" aria-hidden="true">✓</div>
+    <p class="k">Korrektur godkjent</p><h2 id="print-title" tabindex="-1">Klar for trykk</h2>
+    <p id="production"></p>
+    <blockquote id="greeting-preview"></blockquote>
+    <p>Vil du skrive ut et eksemplar selv? Åpne boka med hilsenen på side 2 og bruk utskriftsfunksjonen der.</p>
+    <a class="text" href="utgave.html#2">Åpne personlig utgave ↗</a>
+    <div class="actions"><button class="text" data-back="1">← Se korrekturen</button><button id="print" class="btn">Til trykk <span>→</span></button></div>
+   </section>
+   <section class="stage" aria-labelledby="delivery-title" hidden>
+    <figure class="hero">
+     <img src="assets/systue.png" alt="Liv ved arbeidsbordet i systua i Lauvhamn">
+     <figcaption>Liv i systua</figcaption>
+    </figure>
+    <p class="k">Fra trykkeriet</p>
+    <h2 id="delivery-title" tabindex="-1"></h2><p id="delivery-message"></p>
+    <ol id="tracking"><li>Trykt og innbundet</li><li>Sendt i én pakke</li><li>Levert til mottakeren</li></ol>
+    <div class="actions"><button class="btn" id="send">Til forsendelse <span>→</span></button><button class="btn" id="deliver" hidden>Vis levering <span>→</span></button><a class="btn" id="share" href="familie.html" hidden>Del med familien <span>→</span></a></div>
+    <p class="sub">I den åpne familieportalen kan du øve på å invitere andre. Hilsenen og merknaden blir i fanen.</p>
+   </section>
+  </div>
+  <aside id="shelf">
+   <div class="cover">
+    <img src="assets/bok.png" alt="Forsiden av Der båten la til">
+    <div><p class="k">Familieboka</p><h3>Der båten<br><i>la til</i></h3><p>48 sider · Stiv perm</p></div>
+   </div>
+   <dl id="summary"></dl>
+   <a href="utgave.html" class="outline">Bla i boka <span>↗</span></a>
+   <a id="pdf" href="familieboka.pdf" download>Last ned standardutgaven · PDF ↓</a>
+   <p class="sub">PDF-filen har standardhilsen. Den personlige hilsenen vises i nettutgaven.</p>
+   <div class="archive"><h3>Familiens arkiv</h3><p>Se slektstreet, albumet og stedene. Velg hvem du vil dele med.</p><a href="familie.html">Åpne familieportalen →</a></div>
+  </aside>
+ </div>
+ <p id="status" role="status"></p>
+</main>
+<footer><a href="index.html">Til forsiden</a><button id="reset" class="text">Start på nytt</button><a href="bestill.html">Ny bestilling</a></footer>
+<dialog id="restart" aria-labelledby="restart-title">
+ <h3 id="restart-title">Begynne på nytt?</h3>
+ <p>Du beholder bestillingen og hilsenen. Merknaden og framdriften i denne fanen blir slettet.</p>
+ <div class="actions"><button class="text" id="cancel" autofocus>Avbryt</button><button class="btn" id="reset-ok">Start på nytt</button></div>
+</dialog>
+</body>
+</html>

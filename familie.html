@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nb"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Familien Vikedal · Arveord</title>
+<link rel="icon" href="assets/merke.svg"><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="familie.css">
+<script defer src="familie.js"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="index.html"><img alt="" src="assets/merke.svg">Arveord</a>
+<nav aria-label="Hovedmeny"><a href="prosjekt.html">Prosjektet</a><a href="utgave.html">Les boka ↗</a></nav>
+<button class="btn" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="4"/><path d="M1 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M19 7v8m-4-4h8"/></svg>Del med familien</button></header>
+<main class="wrap">
+<div class="intro"><div><p class="k">Familiearkivet · Tre generasjoner</p><h1>Familien <em>Vikedal</em></h1></div>
+<label>Jeg er <select id="viewer"><option value="liv">Liv Vikedal</option><option value="helga">Helga Vikedal</option><option value="marta">Marta Vikedal</option></select></label></div>
+<nav class="tabs" aria-label="Familiearkivet">
+<button aria-pressed="true" data-tab="tree">Slektstre</button><button aria-pressed="false" data-tab="album">Album</button><button aria-pressed="false" data-tab="places">Steder</button><button aria-pressed="false" data-tab="sources">Kilder</button>
+</nav>
+<section id="tree" aria-label="Tre generasjoner">
+<div class="tree"><div id="branch"></div></div><article id="profile" aria-live="polite"></article>
+</section>
+<section id="album" hidden aria-label="Familiealbum"></section>
+<section id="places" hidden aria-label="Steder"></section>
+<section id="sources" hidden aria-label="Kilder"></section>
+<footer>
+<div><a href="familieboka.pdf" download>Familieboka <b>PDF ↓</b></a><a href="provebok.pdf" download>Prøvebok <b>PDF ↓</b></a><button id="gedcom">Slektstre <b>GEDCOM ↓</b></button></div></footer>
+</main>
+<dialog id="access" aria-labelledby="access-title"><form method="dialog"><button class="x" aria-label="Lukk">×</button></form>
+<p class="k">Familien Vikedal</p><h2 id="access-title">Inviter familien</h2>
+<p>Kopier lenken og send den til familien. Alle som har lenken, kan se Vikedal-arkivet.</p>
+<div class="fields"><label>Gjest<select id="guest"><option>En kusine</option><option>En onkel</option><option>En venn</option></select></label>
+<label>Tilgang<select id="permission"><option>Kan lese</option><option>Kan bidra</option></select></label></div>
+<blockquote id="preview"></blockquote><button class="btn" id="invite">Legg til gjest</button>
+<h3>Gjesteliste</h3><div id="guests"></div>
+<div class="copy"><b>Lenke til familiearkivet</b>
+<input id="url" aria-label="Lenke til familiearkivet" readonly><button class="text" id="copy">Kopier lenke</button></div>
+<p id="status" role="status"></p>
+</dialog>
+<dialog id="photo" aria-label="Stort bilde"><form method="dialog"><button class="x" aria-label="Lukk">×</button></form><img alt=""><p></p></dialog>
+</body></html>

@@ -1,0 +1,54 @@
+main section{overflow-wrap:anywhere}
+@media screen{main section{width:min(100%,595px)}main section.seen{animation:appear .23s ease-out}}
+@keyframes appear{from{opacity:.6}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){main section.seen{animation:none}}
+nav{gap:10px}nav label{font-size:14px}nav select{border:none;background:var(--paper);padding:9px 4px;min-height:42px;font-size:16px}
+nav .more{font-size:15px;border-radius:22px;padding:0 16px;width:auto;margin-left:12px;color:var(--ink);background:transparent;border:1px solid var(--hair)}
+dialog{border:none;color:var(--ink);background:var(--paper);padding:25px;width:min(420px,95vw);max-height:86dvh}
+dialog::backdrop{background:#23132399}
+dialog h3{margin:9px 0}dialog p{font:15px Sans}
+dialog form{float:right}
+dialog a,dialog button{border:none;background:transparent;text-align:left;display:block;font:16px Sans;text-decoration:none;padding:12px 0;width:100%}
+dialog a:hover,dialog button:hover{color:var(--brass);text-decoration:underline}
+dialog #print{font-weight:600}
+dialog form button{padding:0 0 0 20px;font-size:22px}
+#chapters{border-block:1px solid var(--hair);margin:13px 0}
+#chapters a{font:19px Arv}
+#to,#words,#from{overflow-wrap:anywhere}
+.dedication,.end,.interlude,.chapter{text-align:center}
+.dedication img,.end img{width:48px;margin:75px auto 35px}
+.dedication p{font:italic 27px/1.4 Arv;margin:20px 0}
+.dedication #from{font:21px/1.35 Arv;color:var(--brass)}
+.dedication.dense img{margin:15px auto}
+.dedication.dense h2{font-size:35px}
+.dedication.dense p{font-size:21px}
+.chapter,.end{background:#432636;color:#f9ead4}
+.chapter:nth-child(4n+1){background:#28443d}
+.chapter h2,.end h2{font-size:62px;margin:58px 0 30px;color:inherit}
+.chapter p,.end p{font:italic 24px/1.4 Arv}
+.chapter footer,.chapter .k,.end footer,.end .k{color:#efd4a1;border-color:#fff4}
+.year{font:72px Arv;letter-spacing:-.04em;padding-bottom:18px;color:#edd097;border-bottom:1px solid #e8d5b77d;max-width:230px;margin:110px auto 0}
+.end img{filter:brightness(2.3) saturate(.4)}
+.end p{margin-top:90px}
+.interlude{padding-top:145px;background:#ede5d9}
+.interlude blockquote{font-size:33px}
+dl{display:grid;gap:8px;margin:35px 0 10px}
+dt{font:24px Arv;letter-spacing:-.023em;color:var(--brass)}dd{font:19px/1.4 Arv;margin:0 0 17px}
+.contents ol{list-style:none;padding:0;margin-top:37px}
+.contents li a{display:flex;justify-content:space-between;text-decoration:none;font:22px Arv;color:var(--ink);border-top:1px solid var(--hair);padding:13px 0;gap:12px}
+.contents a:hover,.contents b{color:var(--brass)}.contents b{font:italic 22px Arv}
+.route{text-align:center;padding:30px 0 40px;font:32px Arv;color:var(--ink)}
+.route b{display:block;font-weight:400}.route div{margin:16px auto;width:230px;font:italic 19px/1.7 Arv;padding:19px;border-block:1px solid var(--brass);color:var(--brass)}
+.letter{background:#f1e7d1;padding:27px 31px;box-shadow:1px 4px 8px #54341213;margin:25px 0}
+.letter p{font:italic 21px/1.42 Arv}
+.press .paper{padding:32px;margin-block:45px 30px}
+.press .paper h3{font-size:28px;margin:24px auto 12px}
+.press .paper p{font-size:20px;line-height:1.36;text-align:left}
+@media screen and (max-width:640px){
+ nav{gap:6px}nav .more{font-size:14px;margin-left:4px;padding:0 10px}#counter{display:none}
+ .dedication img,.end img{margin-top:35px}.chapter h2,.end h2{font-size:43px;margin-top:40px}
+ .year{margin-top:72px;font-size:59px}.interlude{padding-top:79px}.interlude blockquote{font-size:28px}
+ .press .paper{margin:28px 0;padding:20px}.press .paper p{font-size:18px}.letter{padding:18px}
+ .contents li a{font-size:20px}.chapter p,.dedication p{font-size:23px}
+}
+@media print{dialog{display:none!important}.dedication.dense p{font-size:20px}.chapter p,.end p{max-width:440px;margin-inline:auto}}

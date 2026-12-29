@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src 'self' blob:; font-src 'self'">
+<title>Prøv en bestilling · Arveord</title>
+<link href="assets/merke.svg" rel="icon">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="bestill.css">
+<script defer src="bestill.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><img alt="" src="assets/merke.svg">Arveord</a>
+ <a class="home" href="index.html">← Til forsiden</a>
+</header>
+<main>
+ <noscript>Slå på JavaScript for å prøve bestillingen.</noscript>
+ <div id="order">
+
+  <nav aria-label="Steg i bestillingen"><ol id="steps">
+   <li><button data-step="0" aria-current="step"><span>1</span>Familie</button></li>
+   <li><button data-step="1" disabled><span>2</span>Gave</button></li>
+   <li><button data-step="2" disabled><span>3</span>Levering</button></li>
+   <li><button data-step="3" disabled><span>4</span>Se over</button></li>
+  </ol></nav>
+  <div class="grid">
+   <div class="main">
+    <form id="details" autocomplete="off" novalidate>
+     <section id="family" class="stage" aria-labelledby="family-title">
+      <p class="k">Familien Vikedal</p>
+      <h1 id="family-title" tabindex="-1">Hvor begynner <em>historien?</em></h1>
+      <fieldset>
+       <legend>Velg hvem vi skal ta utgangspunkt i når vi følger slekten bakover.</legend>
+       <div class="people">
+        <label><input type="radio" name="person" value="marta"><span class="face marta"></span><span><strong>Marta</strong> <small>Født i 1879</small></span></label>
+        <label><input type="radio" name="person" value="helga"><span class="face helga"></span><span><strong>Helga</strong> <small>Født i 1903</small></span></label>
+        <label><input type="radio" name="person" value="liv" checked><span class="face liv"></span><span><strong>Liv</strong> <small>Født i 1930</small></span></label>
+       </div>
+      </fieldset>
+      <p id="story" aria-live="polite"></p>
+      <div class="upload">
+       <label for="images">Har dere bilder? <small>Valgfritt</small></label>
+       <p class="sub" id="local-note">Velg opptil 12 bilder. Du ser en forhåndsvisning før du går videre. JPG, PNG eller WebP, maks 10 MB hver.</p>
+       <label class="choose">Velg testbilder<input id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="local-note"></label>
+       <p id="photo-status" role="status"></p>
+       <div id="preview"></div>
+      </div>
+     </section>
+     <section class="stage" id="gift" aria-labelledby="gift-title" hidden>
+      <p class="k">Boka og gavekortet</p>
+      <h1 id="gift-title" tabindex="-1">Hvem er <em>gaven til?</em></h1>
+      <label for="occasion">Anledning</label>
+      <select id="occasion">
+       <option>70-årsdag</option><option>80-årsdag</option><option>Fødselsdag</option><option>Julegave</option><option>Bryllup</option><option>Slektstreff</option><option>Til oss selv</option><option>Annen anledning</option>
+      </select>
+      <div class="twocol">
+       <div><label for="recipient">Til</label><input id="recipient" value="Mamma" required maxlength="48"></div>
+       <div><label for="sender">Fra</label><input id="sender" value="Ingrid, Eirik, Anna og Jon" required maxlength="70"></div>
+      </div>
+      <label for="greeting">Hilsen i boka og på gavekortet</label>
+      <textarea id="greeting" maxlength="240" rows="3" aria-describedby="counter">Du har fortalt oss så mange historier fra kaia. Nå vil vi gi deg noen av dem tilbake. Gratulerer med dagen!</textarea>
+      <p class="sub" id="counter"></p>
+      <div class="count">
+       <div><label for="copies">Antall bøker</label><p class="sub">Én er inkludert. Hver ekstra bok koster 1 490 kr.</p></div>
+       <div class="adjust"><button type="button" aria-label="Én bok mindre" data-control="copies" data-delta="-1">−</button><input type="number" id="copies" min="1" max="12" value="1" required inputmode="numeric"><button type="button" aria-label="Én bok til" data-control="copies" data-delta="1">+</button></div>
+      </div>
+      <div class="count">
+       <div><label for="givers">Hvor mange spleiser?</label><p class="sub">Vi viser hvordan dere kan dele beløpet.</p></div>
+       <div class="adjust"><button type="button" aria-label="Én giver mindre" data-control="givers" data-delta="-1">−</button><input type="number" id="givers" min="1" max="12" value="4" required inputmode="numeric"><button type="button" aria-label="Én giver til" data-control="givers" data-delta="1">+</button></div>
+      </div>
+      <p id="split" aria-live="polite"></p>
+     </section>
+     <section class="stage" id="delivery" aria-labelledby="delivery-title" hidden>
+      <p class="k">Kontakt og frakt</p>
+      <h1 id="delivery-title" tabindex="-1">Når skal boka <em>være framme?</em></h1>
+      <label for="date">Ønsket leveringsdato</label>
+      <input id="date" type="date" required aria-describedby="time-note">
+      <p id="time-note" class="sub" aria-live="polite"></p>
+      <fieldset>
+       <legend class="section-title">Kontaktperson og mottaker av pakken</legend>
+       <p class="sub">Alle eksemplarene går til samme adresse i Norge. Kontakt og adresse lagres ikke.</p>
+       <div class="twocol">
+        <div><label for="contact">Navn</label><input id="contact" required maxlength="64" value="Ingrid Eksempel"></div>
+        <div><label for="email">E-post</label><input type="email" id="email" required maxlength="110" value="ingrid@example.invalid"></div>
+       </div>
+       <label for="address">Gateadresse</label><input id="address" required maxlength="90" value="Eksempelveien 12">
+       <div class="twocol postal">
+        <div><label for="zip">Postnummer</label><input id="zip" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required value="0000"></div>
+        <div><label for="city">Poststed</label><input id="city" required maxlength="64" value="Lauvhamn"></div>
+       </div>
+      </fieldset>
+     </section>
+     <section class="stage" id="review" aria-labelledby="review-title" hidden>
+      <p class="k">Siste steg</p>
+      <h1 id="review-title" tabindex="-1">Stemmer <em>alt?</em></h1>
+      <div class="review-block"><div><h2>Familien</h2><p id="family-info"></p></div><button type="button" data-edit="0" aria-label="Endre familie">Endre</button></div>
+      <div class="review-block"><div><h2>Gaven</h2><p id="gift-info"></p><p class="quote" id="greeting-info"></p></div><button type="button" data-edit="1" aria-label="Endre gave">Endre</button></div>
+      <div class="review-block"><div><h2>Levering</h2><p id="delivery-info"></p></div><button type="button" data-edit="2" aria-label="Endre levering">Endre</button></div>
+      <div class="demo-pay">
+       <div class="row"><h2>Å betale nå</h2><strong>0 kr</strong></div>
+       <p id="checkout-total"></p>
+       <p>Du oppretter et bokprosjekt med gavekort. Ingen betaling eller bindende ordre.</p>
+      </div>
+     </section>
+     <p role="alert" id="error" hidden></p>
+     <div class="actions">
+      <button id="back" type="button" hidden>← Tilbake</button>
+      <div id="running"><small>Totalpris</small><strong id="running-total"></strong></div>
+      <button id="next" class="btn" type="submit">Neste <span aria-hidden="true">→</span></button>
+      <button id="confirm" class="btn" type="submit" hidden>Opprett bokprosjekt · 0 kr</button>
+     </div>
+    </form>
+   </div>
+   <aside id="summary">
+    <div class="book"><img src="assets/bok.png" width="1122" height="1402" alt="Boka Der båten la til"><div><p class="k">Én familiegren</p><h2>Familieboka</h2><span id="person-name"></span></div></div>
+    <ul>
+     <li>48 sider i stiv perm og PDF</li>
+     <li>Opptil 12 timers arbeid, én samtale og én korrekturrunde</li>
+     <li>Privat slektstre i 12 måneder og slektsfil til nedlasting</li>
+    </ul>
+    <div class="row"><span>Familieboka</span><span>14 900 kr</span></div>
+    <div class="row" id="extras-row" hidden><span id="extras-label"></span><span id="extras"></span></div>
+    <div class="row"><span>Frakt i Norge</span><span>Inkludert</span></div>
+    <div class="row total"><span>Totalpris</span><strong id="total"></strong></div>
+    <div id="share" aria-live="polite"></div>
+    <p class="sub">Ingen automatisk fornyelse. Dere beholder boka, PDF-en og slektsfilen.</p>
+   </aside>
+  </div>
+ </div>
+ <section id="receipt" hidden>
+  <div class="thanks">
+   <p class="k">Bestillingsoversikt · Arveord</p>
+   <h1 id="thanks-title" tabindex="-1">Nå begynner <em>letingen.</em></h1>
+   <p>Bokprosjektet ditt er klart. Åpne det for å lese historien og se gavehilsenen på trykk.</p>
+   <dl id="receipt-info"></dl>
+   <p id="storage-warning" hidden role="alert">Nettleseren lot oss ikke lagre valgene i fanen. Prosjektet kan derfor vise standardeksemplet.</p>
+   <a id="project-link" href="prosjekt.html" class="btn">Åpne prosjektet <span aria-hidden="true">→</span></a>
+   <button id="restart" type="button">Ny bestilling</button>
+  </div>
+  <div class="present">
+   <article id="gift-card">
+    <div class="brand"><img src="assets/merke.svg" alt="">Arveord</div>
+    <p class="k">Gavekort · <span id="card-occasion"></span></p>
+    <h2>Til <em id="card-to"></em></h2>
+    <p class="book-title">Du får familiens historie i bokform.</p>
+    <p id="card-message"></p>
+    <p class="signature">Fra <span id="card-from"></span></p>
+    <p class="fine">Familieboka · Arveord</p>
+   </article>
+   <button type="button" id="print-gift">Skriv ut gavekortet</button>
+  </div>
+ </section>
+</main>
+<footer>Arveord · Familieboka</footer>
+</body>
+</html>
